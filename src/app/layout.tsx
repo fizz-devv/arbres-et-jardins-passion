@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | Arbres & Jardins Passion",
   },
   description:
-    "Bruno Lambert, paysagiste élagueur à La Chevrolière (44118) depuis 2002, adhérent UNEP. Création et aménagement de jardins, jardins japonais & Niwaki, entretien de parcs et Services à la Personne (SARL Arbres et Jardins Services).",
+    "Bruno Lambert, paysagiste élagueur à La Chevrolière (44118) depuis 2002, adhérent UNEP. Création et aménagement de jardins, jardins japonais & Niwaki, entretien et Services à la Personne.",
   alternates: {
     canonical: "/",
   },
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
     title:
       "Arbres & Jardins Passion — Paysagiste à La Chevrolière (44) depuis 2002",
     description:
-      "Création et aménagement de jardins, jardins japonais & Niwaki, entretien d'espaces verts, Services à la Personne et pratiques écologiques au sud de Nantes.",
+      "Création et aménagement de jardins, jardins japonais & Niwaki, entretien d'espaces verts et Services à la Personne en région nantaise.",
     images: [
       {
-        url: "/images/jardin-hero.jpg",
-        width: 1344,
-        height: 756,
-        alt: "Aménagement paysager contemporain — Arbres & Jardins Passion à La Chevrolière",
+        url: "/images/hero/pont-japonais.jpg",
+        width: 1920,
+        height: 700,
+        alt: "Pont japonais et aménagement paysager — Arbres & Jardins Passion à La Chevrolière",
       },
     ],
   },
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     title: "Arbres & Jardins Passion — Paysagiste à La Chevrolière (44)",
     description:
       "Création de jardins, Niwaki & jardins japonais, entretien d'espaces verts et Services à la Personne à La Chevrolière et région nantaise.",
-    images: ["/images/jardin-hero.jpg"],
+    images: ["/images/hero/pont-japonais.jpg"],
   },
 };
 
@@ -85,13 +85,13 @@ export default function RootLayout({
 
   return (
     <html lang="fr" className={`${fraunces.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-stonebg font-sans text-ink antialiased selection:bg-forest selection:text-stonebg">
+      <body className="flex min-h-screen flex-col bg-stonebg font-sans text-ink antialiased selection:bg-forest selection:text-stonebg">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Header />
-        <main>{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
         <MobileActionBar />
       </body>

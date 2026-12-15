@@ -2,9 +2,6 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://arbres-et-jardins-passion.vercel.app";
 
-export const ILLUSTRATION_CAPTION =
-  "Visuel d'ambiance — à remplacer par les photographies de vos chantiers";
-
 export const BUSINESS = {
   name: "Arbres & Jardins Passion",
   legalName: "Bruno Lambert — ARBRES ET JARDINS PASSION",
@@ -28,41 +25,16 @@ export const BUSINESS = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=2+bis+Rue+du+Bois+Fleuri,+Z.I.+du+Bois+Fleuri,+44118+La+Chevroli%C3%A8re",
   hours: {
-    weekdays: "Lundi – Vendredi : 07h30 – 18h00",
-    weekend: "Samedi & Dimanche : Fermé",
-    note: "Horaires indicatifs issus de la fiche publique, appel conseillé avant déplacement.",
+    weekdays: "Lun–Ven : 07h30 – 18h00",
+    weekend: "Sam–Dim : Fermé",
+    note: "Horaires indicatifs (fiche publique) — appel conseillé avant déplacement.",
   },
   rating: {
     value: "5,0",
     numericValue: 5.0,
     count: 5,
-    sourceLabel: "5,0 / 5 (5 avis · fiche locale)",
+    badgeLabel: "5,0 / 5 · 5 avis",
   },
-  milestones: [
-    {
-      year: "1984",
-      title: "Horticulture",
-      detail: "Début du parcours de Bruno Lambert dans l'horticulture.",
-    },
-    {
-      year: "1986",
-      title: "Paysagiste élagueur",
-      detail:
-        "Paysagiste élagueur par passion, titulaire de la certification de spécialisation élagueur.",
-    },
-    {
-      year: "2002",
-      title: "Création à La Chevrolière",
-      detail:
-        "Fondation d'Arbres & Jardins Passion pour les particuliers et les entreprises.",
-    },
-    {
-      year: "UNEP",
-      title: "Les Entreprises du Paysage",
-      detail:
-        "Adhérent à l'Union Nationale des Entreprises du Paysage, organisation professionnelle reconnue par les pouvoirs publics.",
-    },
-  ],
   areaServed: [
     "La Chevrolière",
     "Sud de Nantes",
@@ -74,42 +46,87 @@ export const BUSINESS = {
   ],
 } as const;
 
-export const CREATION_ITEMS = [
+export const NAV_LINKS = [
+  { href: "/", label: "Accueil" },
+  { href: "/prestations", label: "Prestations" },
+  { href: "/realisations", label: "Réalisations" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const FOOTER_LINKS = [
+  { href: "/", label: "Accueil" },
+  { href: "/prestations", label: "Prestations" },
+  { href: "/realisations", label: "Réalisations" },
+  { href: "/contact", label: "Contact" },
+  { href: "/mentions-legales", label: "Mentions légales" },
+] as const;
+
+export const HOME_HIGHLIGHTS = [
   {
-    title: "Terrasses, pergolas & abris",
-    description:
-      "Conception et pose de terrasses en bois composite, pin, Douglas ou bois exotique, pergolas et abris de jardin.",
+    title: "Création, bois, minéral & jardins japonais",
+    points: [
+      "Terrasses bois, pergolas, abris de jardin et clôtures",
+      "Petite maçonnerie décorative, pavages, dallages et allées",
+      "Jardins d'inspiration japonaise, fontaines & Niwaki",
+    ],
   },
   {
-    title: "Maçonnerie, pavages & allées",
-    description:
-      "Petite maçonnerie décorative, pavages, dallages et allées gravillonnées stabilisées sur plaques alvéolaires.",
+    title: "Entretien & Services à la Personne",
+    points: [
+      "Interventions ponctuelles ou contrat annuel (particuliers & entreprises)",
+      "Tonte, taille, massifs, feuilles, débroussaillage et souches",
+      "SARL Arbres et Jardins Services · CESU dématérialisé accepté",
+    ],
   },
   {
-    title: "Clôtures sur mesure",
-    description:
-      "Délimitation et intimité de votre terrain avec des clôtures en bois, acier, aluminium ou PVC.",
-  },
-  {
-    title: "Arrosages automatiques",
-    description:
-      "Installation de systèmes d'arrosage automatique pensés pour accompagner vos massifs et pelouses.",
+    title: "Savoir-faire élagueur & démarche écologique",
+    points: [
+      "Paysagiste élagueur depuis 1986, adhérent UNEP",
+      "Jus de plantes, paillage végétal, désherbage manuel et compostage",
+      "Matériel sur batterie et végétaux de pépiniéristes nantais",
+    ],
   },
 ] as const;
 
-export const MAINTENANCE_ITEMS = [
-  "Tonte de pelouses et entretien régulier des surfaces enherbées",
-  "Taille de haies, arbustes et végétaux d'ornement",
-  "Destruction de souches avec matériel adapté",
-  "Entretien de jardins de particuliers, parcs et espaces verts d'entreprises",
-  "Interventions ponctuelles ou contrat d'entretien annuel",
-] as const;
-
-export const VEGETAL_ITEMS = [
-  "Préparation de sol soignée et adaptée à la nature du terrain",
-  "Plantation d'arbres, d'arbustes et composition de massifs",
-  "Création de haies, plantation d'arbres fruitiers et de plantes vivaces",
-  "Création et réfection de gazon",
+export const PRESTATION_CARDS = [
+  {
+    id: "creation",
+    title: "Création & Aménagement",
+    image: "/images/services/creation.jpg",
+    imageAlt: "Création et aménagement paysager par Arbres & Jardins Passion",
+    items: [
+      "Terrasses (bois composite, pin, Douglas, bois exotique), pergolas et abris de jardin",
+      "Petite maçonnerie décorative, pavages et dallages",
+      "Allées gravillonnées avec plaques alvéolaires",
+      "Clôtures (bois, acier, aluminium, PVC)",
+      "Arrosages automatiques",
+      "Jardins d'inspiration japonaise : création ou entretien de Niwaki (arbres en nuage) et fontaines",
+    ],
+  },
+  {
+    id: "entretien",
+    title: "Entretien de jardins & parcs",
+    image: "/images/services/entretien.jpg",
+    imageAlt: "Entretien de jardins et espaces verts à La Chevrolière",
+    items: [
+      "Particuliers et entreprises (jardins, parcs et espaces verts)",
+      "Interventions ponctuelles ou contrat d'entretien annuel",
+      "Tonte de pelouses",
+      "Taille de haies, arbustes et végétaux",
+      "Destruction de souches",
+    ],
+  },
+  {
+    id: "vegetalisation",
+    title: "Végétalisation & Pépiniéristes locaux",
+    image: "/images/services/vegetalisation.jpg",
+    imageAlt: "Plantations et végétalisation de massifs en région nantaise",
+    items: [
+      "Préparation de sol adaptée à l'implantation des végétaux",
+      "Plantation d'arbres, arbustes, massifs, haies, fruitiers, vivaces et gazon",
+      "Végétaux issus de pépiniéristes de la région nantaise : Pépinières Brenelière et Brenelia (Machecoul), Pépinière du Val d'Erdre (Saint-Mars-du-Désert)",
+    ],
+  },
 ] as const;
 
 export const SAP_ITEMS = [
@@ -121,113 +138,243 @@ export const SAP_ITEMS = [
 ] as const;
 
 export const ECO_PRACTICES = [
-  {
-    title: "Traitement biologique aux jus de plantes",
-    description:
-      "Utilisation de préparations naturelles à base d'orties, de fougères et de prêles pour renforcer la résistance des végétaux.",
-  },
-  {
-    title: "Paillage végétal sans film plastique",
-    description:
-      "Protection naturelle des sols et des massifs par paillage végétal en remplacement des films plastiques.",
-  },
-  {
-    title: "Désherbage manuel",
-    description:
-      "Entretien mécanique respectueux des sols par binage et sarclage.",
-  },
-  {
-    title: "Valorisation des déchets verts",
-    description:
-      "Acheminement et valorisation des déchets de taille et de tonte en centre de compostage.",
-  },
-  {
-    title: "Matériel sur batterie",
-    description:
-      "Recours à du matériel professionnel sur batterie afin de réduire les émissions de CO2 et les nuisances sonores.",
-  },
-] as const;
-
-export const NURSERIES = [
-  {
-    name: "Pépinières Brenelière",
-    location: "Machecoul (44)",
-  },
-  {
-    name: "Pépinière Brenelia",
-    location: "Machecoul (44)",
-  },
-  {
-    name: "Pépinière du Val d'Erdre",
-    location: "Saint-Mars-du-Désert (44)",
-  },
-] as const;
-
-export const LOCAL_SUPPLIERS = [
-  "Gedimat LeSimple",
-  "Lambert Clôture",
-  "Dolmen",
-  "Cuppa Pierre",
-  "ID environnement",
-  "ATI Négoce",
-  "Vivre en bois",
-] as const;
-
-export const PARTNER_BRANDS = [
-  "Marlux",
-  "Fabemi",
-  "Piveteau Bois",
-  "Silvadec",
-  "Betafence",
-  "Bauma Stone",
-  "Fybolia",
-  "Moreda",
-  "IEPAD",
+  "Traitement biologique aux jus de plantes (orties, fougères, prêles)",
+  "Paillage végétal en remplacement des films plastiques",
+  "Désherbage manuel (binage, sarclage)",
+  "Valorisation des déchets verts en centre de compostage",
+  "Matériel professionnel sur batterie (réduction des émissions de CO2)",
 ] as const;
 
 export const NEED_OPTIONS = [
   "Création & Aménagement (terrasse, allée, clôture, arrosage...)",
+  "Jardin d'inspiration japonaise & Niwaki",
   "Entretien de jardin ou d'espaces verts (ponctuel ou contrat annuel)",
   "Services à la Personne (SARL Arbres et Jardins Services)",
-  "Jardin d'inspiration japonaise & Niwaki",
-  "Élagage / Destruction de souches",
+  "Végétalisation / Plantation",
+  "Destruction de souches / Élagage",
 ] as const;
 
-export const FAQ_ITEMS = [
+export type RealisationCategory =
+  | "all"
+  | "amenagement"
+  | "bois"
+  | "clotures"
+  | "japonais";
+
+export interface RealisationItem {
+  id: string;
+  src: string;
+  title: string;
+  alt: string;
+  category: Exclude<RealisationCategory, "all">;
+  categoryLabel: string;
+  featured?: boolean;
+}
+
+export const REALISATION_CATEGORIES: ReadonlyArray<{
+  id: RealisationCategory;
+  label: string;
+}> = [
+  { id: "all", label: "Toutes" },
+  { id: "amenagement", label: "Aménagement de jardins" },
+  { id: "bois", label: "Bois, terrasses & pergolas" },
+  { id: "clotures", label: "Clôtures" },
+  { id: "japonais", label: "Jardins japonais & Niwaki" },
+] as const;
+
+export const REALISATIONS: ReadonlyArray<RealisationItem> = [
+  // Aménagement de jardins (6)
   {
-    question: "Dans quelle zone géographique intervenez-vous ?",
-    answer:
-      "L'entreprise est implantée au 2 bis Rue du Bois Fleuri (Z.I. du Bois Fleuri) à La Chevrolière (44118) et intervient dans le sud de Nantes et la région nantaise, auprès des particuliers comme des entreprises. N'hésitez pas à nous appeler au 02 40 13 37 59 pour confirmer une intervention sur votre commune.",
+    id: "amenagement-terrasse-muret-reze",
+    src: "/images/realisations/amenagement-terrasse-muret-reze.jpg",
+    title: "Terrasse et muret à Rezé",
+    alt: "Aménagement de terrasse et muret paysager à Rezé par Arbres & Jardins Passion",
+    category: "amenagement",
+    categoryLabel: "Aménagement de jardins",
+    featured: true,
   },
   {
-    question:
-      "Comment fonctionnent les Services à la Personne pour l'entretien de mon jardin ?",
-    answer:
-      "Les petits travaux de jardinage à domicile (tonte, taille, entretien des massifs, ramassage de feuilles, débroussaillage) sont assurés via notre structure dédiée SARL Arbres et Jardins Services, en opération ponctuelle ou en contrat annuel. Ils ouvrent droit à une défiscalisation selon la loi de finances en vigueur, et le paiement en CESU dématérialisé est accepté.",
+    id: "amenagement-jardin-01",
+    src: "/images/realisations/amenagement-jardin-01.jpg",
+    title: "Aménagement de jardin paysager",
+    alt: "Aménagement complet de jardin avec massifs et allées par Arbres & Jardins Passion",
+    category: "amenagement",
+    categoryLabel: "Aménagement de jardins",
   },
   {
-    question:
-      "Intervenez-vous uniquement chez les particuliers ou aussi pour les entreprises ?",
-    answer:
-      "Arbres & Jardins Passion accompagne aussi bien les particuliers que les entreprises, tant pour la création et l'aménagement d'extérieurs que pour l'entretien ponctuel ou annuel de jardins, parcs et espaces verts.",
+    id: "amenagement-terrasse-jardin-sec",
+    src: "/images/realisations/amenagement-terrasse-jardin-sec.jpg",
+    title: "Terrasse et jardin sec minéral",
+    alt: "Création d'une terrasse accompagnée d'un jardin sec minéral",
+    category: "amenagement",
+    categoryLabel: "Aménagement de jardins",
   },
   {
-    question:
-      "Réalisez-vous la création et l'entretien de Niwaki (arbres en nuage) ?",
-    answer:
-      "Oui. Nous concevons des jardins d'inspiration japonaise incluant fontaines et ambiances minérales, et assurons la création comme l'entretien spécifique de Niwaki (arbres taillés en nuage).",
+    id: "amenagement-pave-muret",
+    src: "/images/realisations/amenagement-pave-muret.jpg",
+    title: "Pavage et muret décoratif",
+    alt: "Pose de pavés et petite maçonnerie décorative de jardin",
+    category: "amenagement",
+    categoryLabel: "Aménagement de jardins",
   },
   {
-    question: "Quelles méthodes écologiques appliquez-vous dans les jardins ?",
-    answer:
-      "Nous privilégions des pratiques respectueuses de l'environnement : traitements biologiques aux jus de plantes (orties, fougères, prêles), paillage végétal sans film plastique, désherbage manuel (binage, sarclage), valorisation des déchets verts en centre de compostage et utilisation de matériel sur batterie pour réduire les émissions de CO2. Nos végétaux sont sélectionnés chez des pépiniéristes de la région nantaise.",
+    id: "amenagement-marches-jardinieres",
+    src: "/images/realisations/amenagement-marches-jardinieres.jpg",
+    title: "Marches paysagères et jardinières",
+    alt: "Création de marches paysagères et jardinières maçonnées",
+    category: "amenagement",
+    categoryLabel: "Aménagement de jardins",
   },
   {
-    question: "Comment demander un devis ou joindre Bruno Lambert ?",
-    answer:
-      "Vous pouvez utiliser le formulaire de demande de devis sur cette page pour préparer un message vers contact@arbresetjardinspassion.fr, ou nous appeler directement au 02 40 13 37 59. Les horaires indicatifs issus de la fiche publique sont du lundi au vendredi de 07h30 à 18h00 (fermé samedi et dimanche — appel conseillé).",
+    id: "amenagement-pavage",
+    src: "/images/realisations/amenagement-pavage.jpg",
+    title: "Pavage d'allée et terrasse",
+    alt: "Réalisation d'un pavage paysager pour accès et terrasse",
+    category: "amenagement",
+    categoryLabel: "Aménagement de jardins",
+  },
+
+  // Bois, terrasses & pergolas (6)
+  {
+    id: "bois-pergola-sur-mesure",
+    src: "/images/realisations/bois-pergola-sur-mesure.jpg",
+    title: "Pergola bois sur mesure",
+    alt: "Création d'une pergola en bois sur mesure par Arbres & Jardins Passion",
+    category: "bois",
+    categoryLabel: "Bois, terrasses & pergolas",
+    featured: true,
+  },
+  {
+    id: "bois-composite-palissade-terrasse",
+    src: "/images/realisations/bois-composite-palissade-terrasse.jpg",
+    title: "Terrasse et palissade bois composite",
+    alt: "Pose d'une terrasse et d'une palissade en bois composite",
+    category: "bois",
+    categoryLabel: "Bois, terrasses & pergolas",
+  },
+  {
+    id: "bois-carport-01",
+    src: "/images/realisations/bois-carport-01.jpg",
+    title: "Carport et structure en bois",
+    alt: "Installation d'un carport en bois sur mesure",
+    category: "bois",
+    categoryLabel: "Bois, terrasses & pergolas",
+  },
+  {
+    id: "bois-terrasse-composite-02",
+    src: "/images/realisations/bois-terrasse-composite-02.jpg",
+    title: "Terrasse en bois composite",
+    alt: "Aménagement d'une terrasse en lames de bois composite",
+    category: "bois",
+    categoryLabel: "Bois, terrasses & pergolas",
+  },
+  {
+    id: "bois-terrasse-composite-04",
+    src: "/images/realisations/bois-terrasse-composite-04.jpg",
+    title: "Terrasse bois composite et bordures",
+    alt: "Création de terrasse en bois composite intégrée au jardin",
+    category: "bois",
+    categoryLabel: "Bois, terrasses & pergolas",
+  },
+  {
+    id: "bois-terrasse-composite-gris",
+    src: "/images/realisations/bois-terrasse-composite-gris.jpg",
+    title: "Terrasse bois composite gris",
+    alt: "Pose d'une terrasse en bois composite teinte grise",
+    category: "bois",
+    categoryLabel: "Bois, terrasses & pergolas",
+  },
+
+  // Clôtures (4)
+  {
+    id: "cloture-bois-01",
+    src: "/images/realisations/cloture-bois-01.jpg",
+    title: "Clôture en bois",
+    alt: "Pose d'une clôture en bois occultante par Arbres & Jardins Passion",
+    category: "clotures",
+    categoryLabel: "Clôtures",
+    featured: true,
+  },
+  {
+    id: "cloture-bois-02",
+    src: "/images/realisations/cloture-bois-02.jpg",
+    title: "Clôture bois sur mesure",
+    alt: "Aménagement de limite de propriété avec clôture en bois",
+    category: "clotures",
+    categoryLabel: "Clôtures",
+  },
+  {
+    id: "cloture-bois-grille",
+    src: "/images/realisations/cloture-bois-grille.jpg",
+    title: "Clôture mixte bois et grille",
+    alt: "Installation d'une clôture associant bois et panneaux rigides",
+    category: "clotures",
+    categoryLabel: "Clôtures",
+  },
+  {
+    id: "cloture-composite",
+    src: "/images/realisations/cloture-composite.jpg",
+    title: "Clôture en composite",
+    alt: "Pose d'une clôture contemporaine en composite",
+    category: "clotures",
+    categoryLabel: "Clôtures",
+  },
+
+  // Jardins japonais & Niwaki (6)
+  {
+    id: "japonais-01",
+    src: "/images/realisations/japonais-01.jpg",
+    title: "Jardin d'inspiration japonaise",
+    alt: "Création d'un jardin d'inspiration japonaise avec végétaux taillés par Arbres & Jardins Passion",
+    category: "japonais",
+    categoryLabel: "Jardins japonais & Niwaki",
+    featured: true,
+  },
+  {
+    id: "japonais-02",
+    src: "/images/realisations/japonais-02.jpg",
+    title: "Composition minérale et végétale japonaise",
+    alt: "Aménagement minéral et végétal d'inspiration japonaise",
+    category: "japonais",
+    categoryLabel: "Jardins japonais & Niwaki",
+  },
+  {
+    id: "japonais-04",
+    src: "/images/realisations/japonais-04.jpg",
+    title: "Ambiance japonaise et Niwaki",
+    alt: "Jardin japonais avec arbre en nuage Niwaki",
+    category: "japonais",
+    categoryLabel: "Jardins japonais & Niwaki",
+  },
+  {
+    id: "japonais-06",
+    src: "/images/realisations/japonais-06.jpg",
+    title: "Arbre en nuage (Niwaki) et massif minéral",
+    alt: "Taille Niwaki en nuage et mise en scène minérale",
+    category: "japonais",
+    categoryLabel: "Jardins japonais & Niwaki",
+  },
+  {
+    id: "japonais-09",
+    src: "/images/realisations/japonais-09.jpg",
+    title: "Cheminement et jardin japonais",
+    alt: "Allée paysagère dans un jardin d'inspiration japonaise",
+    category: "japonais",
+    categoryLabel: "Jardins japonais & Niwaki",
+  },
+  {
+    id: "japonais-12",
+    src: "/images/realisations/japonais-12.jpg",
+    title: "Jardin japonais et végétaux structurés",
+    alt: "Création et entretien de jardin d'inspiration japonaise",
+    category: "japonais",
+    categoryLabel: "Jardins japonais & Niwaki",
   },
 ] as const;
+
+export const FEATURED_REALISATIONS = REALISATIONS.filter(
+  (item) => item.featured
+);
 
 export function getLocalBusinessJsonLd() {
   return {
@@ -239,7 +386,8 @@ export function getLocalBusinessJsonLd() {
     url: SITE_URL,
     telephone: "+33240133759",
     email: BUSINESS.email,
-    image: `${SITE_URL}/images/jardin-hero.jpg`,
+    image: `${SITE_URL}/images/hero/pont-japonais.jpg`,
+    logo: `${SITE_URL}/images/brand/logo-ajp.png`,
     founder: {
       "@type": "Person",
       name: BUSINESS.founder,

@@ -1,17 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone, Trees } from "lucide-react";
-import { BUSINESS } from "@/data/business";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { BUSINESS, FOOTER_LINKS } from "@/data/business";
 
 export function Footer() {
   return (
     <footer className="border-t border-[#284E3B] bg-forest-dark pb-28 text-stonebg/90 md:pb-12">
-      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Identité */}
+          {/* Identité & Badge UNEP */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stonebg/10 text-stonebg ring-1 ring-stonebg/20">
-                <Trees className="h-5 w-5" aria-hidden="true" />
+              <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
+                <Image
+                  src="/images/brand/logo-ajp.png"
+                  alt="Logo Arbres & Jardins Passion"
+                  width={60}
+                  height={52}
+                  className="h-full w-full object-contain"
+                />
               </span>
               <div>
                 <p className="font-serif text-xl font-semibold text-stonebg">
@@ -22,19 +29,24 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-stonebg/75">
-              Création et aménagement de jardins, jardins d&apos;inspiration
-              japonaise &amp; Niwaki, entretien de jardins, parcs et espaces
-              verts pour particuliers et entreprises. Adhérent UNEP (Les
-              Entreprises du Paysage).
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-stonebg/75">
+              Création, entretien de jardins et jardins d&apos;inspiration
+              japonaise depuis 2002, pour particuliers et entreprises. Services
+              à la Personne via{" "}
+              <strong className="text-stonebg/90">{BUSINESS.sapEntity}</strong>.
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-stonebg/65">
-              Petits travaux de jardinage à domicile (Services à la Personne)
-              réalisés par <strong className="text-stonebg/85">{BUSINESS.sapEntity}</strong>.
-            </p>
+            <div className="mt-5 inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm">
+              <Image
+                src="/images/brand/badge-entreprises-paysage.png"
+                alt="Adhérent UNEP — Les Entreprises du Paysage"
+                width={224}
+                height={70}
+                className="h-9 w-auto object-contain"
+              />
+            </div>
           </div>
 
-          {/* Coordonnées NAP */}
+          {/* Coordonnées NAP exact */}
           <div>
             <h2 className="font-serif text-base font-semibold text-stonebg">
               Coordonnées
@@ -86,66 +98,42 @@ export function Footer() {
                 <div className="text-xs leading-relaxed text-stonebg/75">
                   <p>{BUSINESS.hours.weekdays}</p>
                   <p>{BUSINESS.hours.weekend}</p>
-                  <p className="mt-0.5 italic text-stonebg/60">
-                    Horaires indicatifs, appel conseillé.
-                  </p>
                 </div>
               </li>
             </ul>
           </div>
 
-          {/* Navigation */}
+          {/* Navigation des 5 routes */}
           <div>
             <h2 className="font-serif text-base font-semibold text-stonebg">
               Navigation
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-stonebg/75">
-              <li>
-                <Link href="/#prestations" className="hover:text-white">
-                  Création &amp; Entretien
-                </Link>
-              </li>
-              <li>
-                <Link href="/#jardins-japonais" className="hover:text-white">
-                  Jardins japonais &amp; Niwaki
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services-personne" className="hover:text-white">
-                  Services à la Personne
-                </Link>
-              </li>
-              <li>
-                <Link href="/#ecologie" className="hover:text-white">
-                  Développement durable
-                </Link>
-              </li>
-              <li>
-                <Link href="/#devis" className="hover:text-white">
-                  Demander un devis
-                </Link>
-              </li>
-              <li>
-                <Link href="/mentions-legales" className="hover:text-white">
-                  Mentions légales
-                </Link>
-              </li>
+            <ul className="mt-4 space-y-2.5 text-sm text-stonebg/80">
+              {FOOTER_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-white hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-stonebg/15 pt-6 text-xs text-stonebg/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-stonebg/15 pt-6 text-xs text-stonebg/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {BUSINESS.legalName} — SIREN{" "}
             {BUSINESS.siren} · TVA {BUSINESS.tva}
           </p>
           <p>
-            Proposition de refonte vitrine ·{" "}
             <Link
               href="/mentions-legales"
               className="underline decoration-stonebg/40 underline-offset-2 hover:text-stonebg"
             >
-              Mentions légales &amp; informations
+              Mentions légales
             </Link>
           </p>
         </div>

@@ -1,73 +1,86 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Menu, Phone, Trees, X } from "lucide-react";
-import { BUSINESS } from "@/data/business";
-
-const NAV_LINKS = [
-  { href: "/#prestations", label: "Prestations" },
-  { href: "/#jardins-japonais", label: "Niwaki & Japon" },
-  { href: "/#services-personne", label: "Services à la Personne" },
-  { href: "/#ecologie", label: "Écologie" },
-  { href: "/#faq", label: "FAQ" },
-] as const;
+import { usePathname } from "next/navigation";
+import { Menu, Phone, X } from "lucide-react";
+import { BUSINESS, NAV_LINKS } from "@/data/business";
 
 export function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2DDD3]/90 bg-stonebg/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
           className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 lg:shrink-0"
           aria-label="Arbres & Jardins Passion — Accueil"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-stonebg shadow-sm transition-transform duration-200 group-hover:scale-105">
-            <Trees className="h-5 w-5" aria-hidden="true" />
+          <span className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E2DDD3] bg-white p-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <Image
+              src="/images/brand/logo-ajp.png"
+              alt="Logo Arbres & Jardins Passion"
+              width={60}
+              height={52}
+              className="h-full w-full object-contain"
+              priority
+            />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-serif text-lg font-semibold leading-tight tracking-tight text-forest sm:text-xl lg:overflow-visible lg:whitespace-nowrap">
+            <span className="truncate font-serif text-base font-semibold leading-tight tracking-tight text-forest sm:text-lg lg:overflow-visible lg:whitespace-nowrap xl:text-xl">
               {BUSINESS.name}
             </span>
-            <span className="truncate text-xs font-medium tracking-wide text-ink-muted lg:overflow-visible lg:whitespace-nowrap">
-              Paysagiste à La Chevrolière · Depuis 2002
+            <span className="truncate text-[11px] font-medium tracking-wide text-ink-muted sm:text-xs lg:overflow-visible lg:whitespace-nowrap">
+              Paysagiste · La Chevrolière (44)
             </span>
           </span>
         </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop navigation */}
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-4 xl:flex"
+          className="hidden items-center gap-1 lg:flex xl:gap-2"
         >
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap text-sm font-medium text-ink-muted transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest rounded"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest ${
+                  active
+                    ? "bg-sage-soft font-semibold text-forest"
+                    : "text-ink-muted hover:bg-stonebg-deep/70 hover:text-forest"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <a
             href={BUSINESS.phoneHref}
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-forest/25 bg-white px-4 py-2.5 text-sm font-semibold text-forest transition-colors hover:border-forest hover:bg-sage-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-forest/25 bg-white px-3.5 py-2 text-sm font-semibold text-forest transition-colors hover:border-forest hover:bg-sage-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
           >
             <Phone className="h-4 w-4 shrink-0 text-earth" aria-hidden="true" />
             <span>{BUSINESS.phoneDisplay}</span>
           </a>
           <Link
-            href="/#devis"
-            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-stonebg shadow-sm transition-colors hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+            href="/contact"
+            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-forest px-4 py-2 text-sm font-semibold text-stonebg shadow-sm transition-colors hover:bg-forest-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
           >
-            Demander un devis
+            Devis
           </Link>
         </div>
 
@@ -106,20 +119,28 @@ export function Header() {
           className="border-t border-[#E2DDD3] bg-stonebg px-4 pb-5 pt-3 shadow-lg lg:hidden"
         >
           <nav aria-label="Navigation mobile" className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-stonebg-deep hover:text-forest"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-sage-soft font-semibold text-forest"
+                      : "text-ink hover:bg-stonebg-deep hover:text-forest"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <Link
               href="/mentions-legales"
               onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-stonebg-deep hover:text-forest"
+              className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-stonebg-deep hover:text-forest"
             >
               Mentions légales
             </Link>
@@ -133,7 +154,7 @@ export function Header() {
               <span>{BUSINESS.phoneDisplay}</span>
             </a>
             <Link
-              href="/#devis"
+              href="/contact"
               onClick={() => setMenuOpen(false)}
               className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-stonebg"
             >

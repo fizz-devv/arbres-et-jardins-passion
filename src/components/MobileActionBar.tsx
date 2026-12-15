@@ -18,11 +18,11 @@ export function MobileActionBar() {
           <span>Appeler</span>
         </a>
         <Link
-          href="/#devis"
+          href="/contact"
           className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 py-3 text-sm font-semibold text-stonebg shadow-sm transition-colors active:bg-forest-light"
         >
           <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Devis gratuit</span>
+          <span>Devis</span>
         </Link>
       </div>
     </div>
