@@ -33,7 +33,11 @@ export default function HomePage() {
             className="object-cover object-center"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-forest-dark/92 via-forest-dark/75 to-forest-dark/45"
+            className="absolute inset-0 bg-gradient-to-r from-[#0E2218]/95 via-[#0E2218]/80 to-[#0E2218]/45"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[#0E2218]/75 via-transparent to-[#0E2218]/30"
             aria-hidden="true"
           />
         </div>
@@ -41,15 +45,15 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-stonebg backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E2218]/65 px-3 py-1 text-stonebg ring-1 ring-white/20 backdrop-blur-sm">
                 <Award className="h-3.5 w-3.5 text-[#E5C19B]" aria-hidden="true" />
                 Depuis 2002
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-stonebg backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E2218]/65 px-3 py-1 text-stonebg ring-1 ring-white/20 backdrop-blur-sm">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#E5C19B]" aria-hidden="true" />
                 Adhérent UNEP
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-stonebg backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E2218]/65 px-3 py-1 text-stonebg ring-1 ring-white/20 backdrop-blur-sm">
                 <Star
                   className="h-3.5 w-3.5 fill-[#E5C19B] text-[#E5C19B]"
                   aria-hidden="true"
@@ -58,12 +62,12 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="mt-5 font-serif text-3xl font-semibold leading-tight tracking-tight text-white text-balance sm:text-5xl">
+            <h1 className="mt-5 font-serif text-3xl font-semibold leading-tight tracking-tight text-white drop-shadow-sm text-balance sm:text-5xl">
               Paysagiste à La Chevrolière — Création, Entretien &amp; Jardins
               Japonais
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-stonebg/90 sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-stonebg drop-shadow-sm sm:text-lg">
               Depuis 2002, Bruno Lambert accompagne particuliers et entreprises
               au sud de Nantes : aménagement sur mesure, entretien annuel ou
               ponctuel et jardins d&apos;inspiration japonaise.
