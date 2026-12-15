@@ -7,9 +7,9 @@ import { BUSINESS } from "@/data/business";
 
 const NAV_LINKS = [
   { href: "/#prestations", label: "Prestations" },
-  { href: "/#jardins-japonais", label: "Jardins japonais" },
+  { href: "/#jardins-japonais", label: "Niwaki & Japon" },
   { href: "/#services-personne", label: "Services à la Personne" },
-  { href: "/#ecologie", label: "Démarche écologique" },
+  { href: "/#ecologie", label: "Écologie" },
   { href: "/#faq", label: "FAQ" },
 ] as const;
 
@@ -18,21 +18,21 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2DDD3]/90 bg-stonebg/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 rounded-lg"
+          className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 lg:shrink-0"
           aria-label="Arbres & Jardins Passion — Accueil"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-stonebg shadow-sm transition-transform duration-200 group-hover:scale-105">
             <Trees className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-serif text-lg font-semibold leading-tight tracking-tight text-forest sm:text-xl">
+            <span className="truncate font-serif text-lg font-semibold leading-tight tracking-tight text-forest sm:text-xl lg:overflow-visible lg:whitespace-nowrap">
               {BUSINESS.name}
             </span>
-            <span className="truncate text-xs font-medium tracking-wide text-ink-muted">
+            <span className="truncate text-xs font-medium tracking-wide text-ink-muted lg:overflow-visible lg:whitespace-nowrap">
               Paysagiste à La Chevrolière · Depuis 2002
             </span>
           </span>
@@ -41,7 +41,7 @@ export function Header() {
         {/* Desktop nav */}
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-5 xl:flex"
+          className="hidden items-center gap-4 xl:flex"
         >
           {NAV_LINKS.map((item) => (
             <Link
